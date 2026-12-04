@@ -1,0 +1,139 @@
+:root {
+  --ink: #14202B;
+  --teal: #0F6B63;
+  --teal-dark: #0B514B;
+  --amber: #F2B84B;
+  --muted: #4A5865;
+  --line: #DDE3E8;
+
+  /* variables de Bootstrap 5.3 */
+  --bs-primary: #0F6B63;
+  --bs-primary-rgb: 15, 107, 99;
+  --bs-success-rgb: 15, 107, 99;
+  --bs-dark-rgb: 20, 32, 43;
+  --bs-body-bg: #F4F6F8;
+  --bs-body-color: #14202B;
+  --bs-body-font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.btn-primary, .btn-success {
+  --bs-btn-bg: #0F6B63; --bs-btn-border-color: #0F6B63;
+  --bs-btn-hover-bg: #0B514B; --bs-btn-hover-border-color: #0B514B;
+  --bs-btn-active-bg: #0B514B; --bs-btn-active-border-color: #0B514B;
+  --bs-btn-disabled-bg: #0F6B63; --bs-btn-disabled-border-color: #0F6B63;
+}
+.btn-outline-primary {
+  --bs-btn-color: #0F6B63; --bs-btn-border-color: #0F6B63;
+  --bs-btn-hover-bg: #0F6B63; --bs-btn-hover-border-color: #0F6B63;
+  --bs-btn-active-bg: #0F6B63; --bs-btn-active-border-color: #0F6B63;
+}
+.card { border: 1px solid var(--line); border-radius: 16px; }
+.btn { border-radius: 10px; }
+
+/* ---- Layout del dashboard ---- */
+.app { display: flex; flex-wrap: wrap; min-height: 100vh; }
+.sidebar {
+  flex: 0 0 240px; background: var(--ink); color: #fff;
+  padding: 28px 16px; display: flex; flex-direction: column; gap: 28px;
+}
+.sidebar .marca { font-size: 20px; font-weight: 700; padding: 0 12px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+.sidebar a {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  border-radius: 10px; color: #C9D6DC; text-decoration: none;
+}
+.sidebar a:hover, .sidebar a.activo { background: #1F3A44; color: #fff; }
+.sidebar .salir { margin-top: auto; border: 1px solid #3A5560; }
+.contenido {
+  flex: 1 1 480px; min-width: 0; padding: 40px 48px;
+  display: flex; flex-direction: column; gap: 32px;
+}
+.contenido h1 { margin: 0; font-size: 34px; font-weight: 700; }
+.subtitulo { margin: 6px 0 0; color: var(--muted); }
+.datos {
+  display: flex; flex-wrap: wrap; gap: 16px; background: #fff;
+  border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+}
+.datos > div { flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.datos small { color: var(--muted); }
+.rol-badge { background: var(--amber); color: var(--ink); font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.modulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.modulo { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.modulo p { flex: 1; color: var(--muted); margin: 0; }
+.modulo-icono {
+  width: 48px; height: 48px; border-radius: 12px; font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+}
+.modulo-icono.teal { background: var(--teal); color: #fff; }
+.modulo-icono.ink { background: var(--ink); color: #fff; }
+.modulo-icono.amber { background: var(--amber); color: var(--ink); }
+
+/* ---- Barra superior con hamburguesa (páginas internas) ---- */
+.topbar {
+  background: var(--ink); color: #fff;
+  display: flex; align-items: center; gap: 16px; padding: 10px 16px;
+}
+.btn-hamburguesa {
+  background: transparent; border: 1px solid #3A5560; color: #fff;
+  border-radius: 10px; width: 44px; height: 44px; font-size: 24px;
+  display: flex; align-items: center; justify-content: center;
+}
+.btn-hamburguesa:hover { background: #1F3A44; }
+.topbar-titulo { font-weight: 700; font-size: 18px; }
+.topbar-usuario { margin-left: auto; color: #C9D6DC; }
+
+.menu-offcanvas { background: var(--ink); color: #fff; width: 260px; }
+.menu-offcanvas .menu-links { display: flex; flex-direction: column; gap: 4px; }
+.menu-offcanvas a {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  border-radius: 10px; color: #C9D6DC; text-decoration: none;
+}
+.menu-offcanvas a:hover, .menu-offcanvas a.activo { background: #1F3A44; color: #fff; }
+.menu-offcanvas .salir { margin-top: auto; border: 1px solid #3A5560; }
+
+a { color: var(--teal); }
+a:hover { color: var(--teal-dark); }
+
+/* ============================================================
+   RESPONSIVE: sidebar colapsable en móvil
+   ============================================================ */
+@media (max-width: 768px) {
+  .sidebar {
+    flex: 0 0 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 12px;
+    gap: 8px;
+    align-items: center;
+  }
+  .sidebar .marca {
+    display: none;
+  }
+  .sidebar nav {
+    flex-direction: row;
+    gap: 4px;
+    flex: 1;
+  }
+  .sidebar nav a {
+    padding: 8px 12px;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  .sidebar nav a i {
+    font-size: 16px;
+  }
+  .sidebar .salir {
+    margin-top: 0;
+    margin-left: auto;
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .contenido {
+    padding: 24px 16px;
+    gap: 24px;
+  }
+  .contenido h1 {
+    font-size: 26px;
+  }
+}
