@@ -136,11 +136,14 @@ $csrf_token = generateCSRFToken();
                             </div>
                         </div>
                         
+                        <div class="text-end mb-3">
+                            <a href="olvido_contrasena.php">¿Olvidaste tu contraseña?</a>
+                        </div>
+
                         <button type="submit" class="btn btn-primary w-100">Ingresar</button>
                     </form>
                     
                     <div class="text-center mt-3">
-                        <a href="olvido_contrasena.php">¿Olvidaste tu contraseña?</a><br>
                         <a href="registro.php">Registrarse</a>
                     </div>
                 </div>

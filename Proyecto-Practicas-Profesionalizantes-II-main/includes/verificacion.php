@@ -77,11 +77,9 @@ function validarCodigo(PDO $pdo, int $userId, string $tipo, string $codigo): str
 }
 
 function mensajeErrorCodigo(string $resultado): string {
-    return match ($resultado) {
-        'expirado'  => 'El código venció o no existe. Pedí uno nuevo.',
-        'bloqueado' => 'Demasiados intentos. Pedí un código nuevo.',
-        default     => 'Código incorrecto.',
-    };
+    if ($resultado === 'expirado')  return 'El código venció o no existe. Pedí uno nuevo.';
+    if ($resultado === 'bloqueado') return 'Demasiados intentos. Pedí un código nuevo.';
+    return 'Código incorrecto.';
 }
 
 function enviarEmail(string $para, string $asunto, string $html): bool {
