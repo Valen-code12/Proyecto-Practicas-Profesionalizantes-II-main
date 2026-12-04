@@ -7,7 +7,7 @@
 define('CODIGO_MINUTOS', 10);      // vigencia del código
 define('CODIGO_MAX_INTENTOS', 5);  // intentos erróneos antes de invalidarlo
 define('CODIGO_REENVIO_SEG', 60);  // espera mínima entre envíos
-define('CODIGO_SECRET', 'ocml pnpr ahzr rbpj'); // usada para hashear códigos
+define('CODIGO_SECRET', 'k8Zp3vQ9xT2mW7rLc5NdY1aGb6HfJs4U'); // usada para hashear códigos
 
 // MODO_DEV = true: el email se guarda en logs/mail_dev.log y el código se muestra en pantalla
 // (útil en XAMPP donde mail() no funciona). En producción poner false.
@@ -19,7 +19,7 @@ define('MAIL_FROM_NAME', 'Sistema');
 // SMTP opcional (requiere PHPMailer vía composer: composer require phpmailer/phpmailer)
 define('SMTP_HOST', 'smtp.gmail.com');            // ej: smtp.gmail.com
 define('SMTP_USER', 'sistemapp26@gmail.com');
-define('SMTP_PASS', 'ocml pnpr ahzr rbpj');
+define('SMTP_PASS', 'ocmlpnprahzrrbpj');
 define('SMTP_PORT', 587);
 
 function generarCodigo(): string {
