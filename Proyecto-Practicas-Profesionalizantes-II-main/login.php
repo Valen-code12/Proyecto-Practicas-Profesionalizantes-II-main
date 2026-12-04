@@ -106,8 +106,6 @@ $csrf_token = generateCSRFToken();
                 </div>
                 <div class="card-body">
                     <h5 class="text-center">Iniciar Sesión</h5>
-
-                    <p style="color:red;font-size:12px"><?php echo __FILE__; ?></p>
                     
                     <?php if (($_GET['msg'] ?? '') === 'pass_ok'): ?>
                         <div class="alert alert-success">Contraseña actualizada. Ya podés ingresar.</div>
