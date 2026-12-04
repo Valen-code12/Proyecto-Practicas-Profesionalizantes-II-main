@@ -15,8 +15,8 @@ define('MAIL_FROM', 'no-reply@misistema.com');
 define('MAIL_FROM_NAME', 'Sistema');
 
 define('SMTP_HOST', 'smtp.gmail.com');
-define('SMTP_USER', 'tucorreo@gmail.com');
-define('SMTP_PASS', 'la-clave-de-16-letras');
+define('SMTP_USER', 'sistemapp26@gmail.com');
+define('SMTP_PASS', 'ocml pnpr ahzr rbpj');
 define('SMTP_PORT', 587);
 
 function generarCodigo(): string {
