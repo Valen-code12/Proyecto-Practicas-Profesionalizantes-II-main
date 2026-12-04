@@ -93,5 +93,11 @@ $csrf_token = generateCSRFToken();
     </div>
   </div>
 </div>
+<script>
+// Código: solo números, máximo 6 dígitos
+document.querySelectorAll('input[name="codigo"]').forEach(i => {
+    i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, '').slice(0, 6); });
+});
+</script>
 </body>
 </html>
