@@ -1,5 +1,6 @@
 <?php
 require_once 'includes/config.php';
+require_once 'includes/verificacion.php';
 
 // Si ya está logueado, ir al dashboard
 if (isset($_SESSION['user_id'])) {
@@ -42,18 +43,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt = $pdo->prepare("UPDATE usuarios SET intentos_fallidos = 0, bloqueado_hasta = NULL WHERE id = :id");
             $stmt->execute([':id' => $user['id']]);
             
-            // Regenerar ID de sesión (protección contra Session Fixation)
-            session_regenerate_id(true);
-            
-            // Guardar datos en sesión
-            $_SESSION['user_id']     = $user['id'];
-            $_SESSION['user_nombre'] = $user['nombre'];
-            $_SESSION['user_email']  = $user['email'];
-            $_SESSION['user_rol']    = $user['rol'];
-            $_SESSION['user_ubi']    = $user['ubi'];
-            
-            header("Location: dashboard.php");
-            exit();
+            // 2FA activado: mandar código por email y pedirlo antes de iniciar sesión
+            if (!empty($user['dos_pasos'])) {
+                $codigo = crearCodigo($pdo, (int)$user['id'], '2fa');
+                if ($codigo !== null) {
+                    enviarCodigoPorEmail($user['email'], $user['nombre'], $codigo, 'iniciar sesión');
+                    if (MODO_DEV) $_SESSION['dev_codigo'] = $codigo;
+                }
+                $_SESSION['2fa_user_id'] = (int)$user['id'];
+                $_SESSION['2fa_inicio']  = time();
+                header("Location: verificar_dos.php");
+                exit();
+            }
+
+            // Sin 2FA: login directo (si es primer acceso, redirige a cambiar_contrasena.php)
+            iniciarSesionUsuario($user);
         }
         // --- Contraseña incorrecta ---
         else {
@@ -103,6 +107,10 @@ $csrf_token = generateCSRFToken();
                 <div class="card-body">
                     <h5 class="text-center">Iniciar Sesión</h5>
                     
+                    <?php if (($_GET['msg'] ?? '') === 'pass_ok'): ?>
+                        <div class="alert alert-success">Contraseña actualizada. Ya podés ingresar.</div>
+                    <?php endif; ?>
+
                     <?php if ($error): ?>
                         <div class="alert alert-danger"><?php echo e($error); ?></div>
                     <?php endif; ?>
@@ -132,6 +140,7 @@ $csrf_token = generateCSRFToken();
                     </form>
                     
                     <div class="text-center mt-3">
+                        <a href="olvido_contrasena.php">¿Olvidaste tu contraseña?</a><br>
                         <a href="registro.php">Registrarse</a>
                     </div>
                 </div>

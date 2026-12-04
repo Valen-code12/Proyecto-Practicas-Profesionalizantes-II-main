@@ -42,6 +42,11 @@ function requireLogin(): void {
         header("Location: login.php");
         exit();
     }
+    // Primer acceso / contraseña temporal: obligar a cambiarla antes de usar el sistema
+    if (!empty($_SESSION['forzar_cambio']) && basename($_SERVER['SCRIPT_NAME']) !== 'cambiar_contrasena.php') {
+        header("Location: cambiar_contrasena.php");
+        exit();
+    }
 }
 
 // --- Función para requerir admin ---

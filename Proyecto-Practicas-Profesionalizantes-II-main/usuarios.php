@@ -103,7 +103,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST['cambiar_rol'])) {
             if ($accion === 'editar' && $id_usuario > 0) {
                 if (!empty($password)) {
                     $hash = password_hash($password, PASSWORD_DEFAULT);
-                    $stmt = $pdo->prepare("UPDATE usuarios SET nombre=:n, email=:e, ubi=:u, rol=:r, password=:p WHERE id=:id");
+                    // Si el admin asigna una contraseña a OTRO usuario, es temporal: obligar a cambiarla
+                    $esTemporal = ($id_usuario !== (int)$_SESSION['user_id']) ? 1 : 0;
+                    $stmt = $pdo->prepare("UPDATE usuarios SET nombre=:n, email=:e, ubi=:u, rol=:r, password=:p, primer_acceso=$esTemporal WHERE id=:id");
                     $stmt->execute([':n'=>$nombre, ':e'=>$email, ':u'=>$ubi, ':r'=>$rol, ':p'=>$hash, ':id'=>$id_usuario]);
                 } else {
                     $stmt = $pdo->prepare("UPDATE usuarios SET nombre=:n, email=:e, ubi=:u, rol=:r WHERE id=:id");
@@ -116,8 +118,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST['cambiar_rol'])) {
                     $error = "La contraseña debe tener al menos 6 caracteres.";
                 } else {
                     $hash = password_hash($password, PASSWORD_DEFAULT);
-                    $stmt = $pdo->prepare("INSERT INTO usuarios (nombre, email, ubi, password, rol) 
-                                           VALUES (:n, :e, :u, :p, :r)");
+                    $stmt = $pdo->prepare("INSERT INTO usuarios (nombre, email, ubi, password, rol, primer_acceso) 
+                                           VALUES (:n, :e, :u, :p, :r, 1)");
                     $stmt->execute([':n'=>$nombre, ':e'=>$email, ':u'=>$ubi, ':p'=>$hash, ':r'=>$rol]);
                     header("Location: usuarios.php?msg=creado");
                     exit();

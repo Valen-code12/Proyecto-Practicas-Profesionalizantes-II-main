@@ -63,6 +63,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
         
+        // --- Verificación en dos pasos ---
+        if (empty($error)) {
+            $dosPasos = isset($_POST['dos_pasos']) ? 1 : 0;
+            if ($dosPasos !== (int)$usuario['dos_pasos']) {
+                $pdo->prepare("UPDATE usuarios SET dos_pasos = :d WHERE id = :id")
+                    ->execute([':d' => $dosPasos, ':id' => $user_id]);
+                $usuario['dos_pasos'] = $dosPasos;
+                $exito .= $dosPasos ? "Verificación en dos pasos activada. " : "Verificación en dos pasos desactivada. ";
+            }
+        }
+
         // --- Cambio de contraseña ---
         $hayIntentoCambioPass = !empty($password_actual) || !empty($password_nueva) || !empty($password_confirm);
         
@@ -145,6 +156,13 @@ include 'includes/menu.php';
                         <div class="mb-3">
                             <label class="form-label">Ubicación</label>
                             <?php echo renderSelectorLocalidades('ubi', $usuario['ubi']); ?>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" name="dos_pasos" id="dos_pasos" value="1"
+                                   <?php echo !empty($usuario['dos_pasos']) ? 'checked' : ''; ?>>
+                            <label class="form-check-label" for="dos_pasos">
+                                Verificación en dos pasos (código de 6 dígitos por email al iniciar sesión)
+                            </label>
                         </div>
                         <hr>
                         <h5>Cambiar Contraseña</h5>
