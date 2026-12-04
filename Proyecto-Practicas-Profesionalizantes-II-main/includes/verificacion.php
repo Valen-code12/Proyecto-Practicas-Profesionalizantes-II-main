@@ -11,15 +11,15 @@ define('CODIGO_SECRET', 'ocml pnpr ahzr rbpj'); // usada para hashear códigos
 
 // MODO_DEV = true: el email se guarda en logs/mail_dev.log y el código se muestra en pantalla
 // (útil en XAMPP donde mail() no funciona). En producción poner false.
-define('MODO_DEV', true);
+define('MODO_DEV', false);
 
 define('MAIL_FROM', 'no-reply@misistema.com');
 define('MAIL_FROM_NAME', 'Sistema');
 
 // SMTP opcional (requiere PHPMailer vía composer: composer require phpmailer/phpmailer)
-define('SMTP_HOST', '');            // ej: smtp.gmail.com
-define('SMTP_USER', '');
-define('SMTP_PASS', '');
+define('SMTP_HOST', 'smtp.gmail.com');            // ej: smtp.gmail.com
+define('SMTP_USER', 'sistemapp26@gmail.com');
+define('SMTP_PASS', 'ocml pnpr ahzr rbpj');
 define('SMTP_PORT', 587);
 
 function generarCodigo(): string {
