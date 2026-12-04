@@ -47,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (!empty($user['dos_pasos'])) {
                 $codigo = crearCodigo($pdo, (int)$user['id'], '2fa');
                 if ($codigo !== null) {
-                    enviarCodigoPorEmail($user['email'], $user['nombre'], $codigo, 'iniciar sesión');
+                    enviarCodigoPorEmail($user['email'], $user['nombre'], $codigo, 'ingresar');
                     if (MODO_DEV) $_SESSION['dev_codigo'] = $codigo;
                 }
                 $_SESSION['2fa_user_id'] = (int)$user['id'];

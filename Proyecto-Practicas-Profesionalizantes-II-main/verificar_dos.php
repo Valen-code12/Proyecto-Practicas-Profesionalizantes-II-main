@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } elseif (isset($_POST['reenviar'])) {
         $codigo = crearCodigo($pdo, $uid, '2fa');
         if ($codigo !== null) {
-            enviarCodigoPorEmail($user['email'], $user['nombre'], $codigo, 'iniciar sesión');
+            enviarCodigoPorEmail($user['email'], $user['nombre'], $codigo, 'ingresar');
             if (MODO_DEV) $_SESSION['dev_codigo'] = $codigo;
             $info = "Te enviamos un nuevo código.";
         } else {
